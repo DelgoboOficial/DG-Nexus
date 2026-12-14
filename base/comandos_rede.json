@@ -1,0 +1,63 @@
+[
+  {
+    "nome": "ping",
+    "resumo": "testa se você consegue se comunicar com outro computador ou site",
+    "formas": [
+      ["ping -c 4 endereco", "envia 4 testes e para sozinho"],
+      ["ping endereco", "testa sem parar (use Ctrl+C para encerrar)"],
+      ["ping -c 4 8.8.8.8", "testa a internet usando um número de IP, sem depender de nomes"]
+    ],
+    "exemplos": ["ping -c 4 google.com", "ping -c 4 192.168.0.1"],
+    "perigo": "",
+    "tags": ["testar internet", "testar conexao", "internet funcionando", "testar rede", "estou conectado", "verificar conexao"]
+  },
+    {
+    "nome": "ip",
+    "resumo": "mostra e configura as informações de rede do seu computador",
+    "formas": [
+      ["ip a", "mostra suas interfaces de rede e endereços IP"],
+      ["ip route", "mostra a rota de saída (o 'default via' é o seu roteador)"],
+      ["ip link", "mostra o estado das interfaces (ligada ou desligada)"]
+    ],
+    "exemplos": ["ip a", "ip route"],
+    "perigo": "Os subcomandos que alteram a rede (como ip addr add ou ip link set down) podem derrubar sua conexão na hora. Para só consultar, use ip a, ip route e ip link.",
+    "tags": ["interfaces de rede", "ver rede", "informacoes de rede", "configuracao de rede", "rotas de rede"]
+  },
+  {
+    "nome": "ss",
+    "resumo": "mostra as conexões de rede e as portas abertas no seu computador",
+    "formas": [
+      ["ss -tuln", "lista as portas que estão esperando conexão (abertas)"],
+      ["ss -tp", "mostra conexões ativas e qual programa usa cada uma"],
+      ["ss -s", "mostra um resumo geral das conexões"]
+    ],
+    "exemplos": ["ss -tuln", "sudo ss -tp"],
+    "perigo": "",
+    "tags": ["portas abertas", "ver portas", "conexoes ativas", "o que esta usando a rede", "quem esta conectado", "portas em uso"]
+  },
+  {
+    "nome": "curl",
+    "resumo": "acessa endereços da internet e baixa conteúdo pelo terminal",
+    "formas": [
+      ["curl endereco", "mostra o conteúdo da página no terminal"],
+      ["curl -O endereco", "baixa o arquivo mantendo o nome original"],
+      ["curl -I endereco", "mostra só o cabeçalho (útil para testar se o site responde)"],
+      ["curl -L endereco", "segue redirecionamentos"]
+    ],
+    "exemplos": ["curl -I https://exemplo.com", "curl -O https://exemplo.com/arquivo.zip"],
+    "perigo": "Nunca rode 'curl ... | bash' com endereços em que você não confia: isso baixa e executa um script sem você ver o que tem dentro.",
+    "tags": ["acessar site", "baixar arquivo", "testar site", "download pelo terminal", "ver pagina", "requisicao http"]
+  },
+  {
+    "nome": "wget",
+    "resumo": "baixa arquivos da internet pelo terminal",
+    "formas": [
+      ["wget endereco", "baixa o arquivo para a pasta atual"],
+      ["wget -c endereco", "continua um download que foi interrompido"],
+      ["wget -O nome endereco", "baixa e salva com outro nome"]
+    ],
+    "exemplos": ["wget https://exemplo.com/arquivo.zip", "wget -c https://exemplo.com/iso.iso"],
+    "perigo": "Só execute o que baixar se a origem for confiável. Arquivos baixados não são verificados automaticamente.",
+    "tags": ["baixar arquivo", "download", "baixar da internet", "continuar download", "baixar pelo terminal"]
+  }
+]

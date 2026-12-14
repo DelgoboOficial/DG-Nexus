@@ -1,0 +1,48 @@
+[
+  {
+    "titulo": "Descobrir o seu endereço IP",
+    "resumo": "existem dois IPs: o da sua rede local e o público (que a internet enxerga)",
+    "comandos": [
+      ["ip a", "mostra o IP da sua rede local (procure por 'inet')"],
+      ["hostname -I", "mostra só os IPs locais, de forma mais direta"],
+      ["curl ifconfig.me", "mostra o seu IP público (consulta um site externo)"]
+    ],
+    "dica": "O IP local (como 192.168.x.x) vale só dentro da sua casa. O público é o que os sites enxergam.",
+    "perigo": "",
+    "tags": ["meu ip", "descobrir ip", "descobrir meu ip", "qual meu ip", "ver meu ip", "ver ip", "saber meu ip", "endereco ip", "ip publico", "ip local"]
+  },
+  {
+    "titulo": "Testar se a internet está funcionando",
+    "resumo": "dois testes que ajudam a descobrir onde está o problema",
+    "comandos": [
+      ["ping -c 4 8.8.8.8", "testa a conexão usando um IP, sem depender de nomes de sites"],
+      ["ping -c 4 google.com", "testa a conexão usando o nome de um site"]
+    ],
+    "dica": "Se o primeiro funciona e o segundo não, o problema é no DNS (a tradução de nomes). Se nenhum funciona, o problema é na conexão ou no roteador.",
+    "perigo": "",
+    "tags": ["testar internet", "testar a internet", "internet funcionando", "ver se a internet funciona", "internet nao funciona", "sem internet", "testar conexao", "internet caiu", "verificar conexao", "estou conectado"]
+  },
+  {
+    "titulo": "Ver quais portas estão abertas no seu PC",
+    "resumo": "portas abertas são possíveis entradas: quanto menos desnecessárias, melhor",
+    "comandos": [
+      ["ss -tuln", "lista as portas abertas esperando conexão"],
+      ["sudo ss -tulnp", "lista as portas abertas e mostra qual programa usa cada uma"]
+    ],
+    "dica": "O DG Spectra analisa isso e explica cada porta de forma simples.",
+    "perigo": "",
+    "tags": ["portas abertas", "ver portas", "quais portas estao abertas", "verificar portas", "portas do pc", "seguranca de rede"]
+  },
+  {
+    "titulo": "Baixar um arquivo pelo terminal",
+    "resumo": "duas ferramentas fazem isso: wget e curl",
+    "comandos": [
+      ["wget endereco", "baixa o arquivo para a pasta atual"],
+      ["wget -c endereco", "continua se o download foi interrompido"],
+      ["curl -O endereco", "alternativa com curl, mantém o nome original"]
+    ],
+    "dica": "Antes de baixar, confira se o endereço é de uma fonte confiável.",
+    "perigo": "",
+    "tags": ["baixar arquivo", "download", "baixar pelo terminal", "baixar da internet", "fazer download"]
+  }
+]

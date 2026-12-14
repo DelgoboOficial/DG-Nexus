@@ -1,0 +1,32 @@
+[
+  {
+    "nome": "apt",
+    "resumo": "instala, atualiza e remove programas (Ubuntu, Linux Mint, Debian)",
+    "formas": [
+      ["sudo apt update", "atualiza a lista de programas disponíveis (não instala nada)"],
+      ["sudo apt upgrade", "atualiza os programas que você já tem instalados"],
+      ["sudo apt install programa", "instala um programa"],
+      ["sudo apt remove programa", "remove o programa e mantém as configurações"],
+      ["sudo apt purge programa", "remove o programa e também as configurações"],
+      ["sudo apt autoremove", "remove pacotes que sobraram e não são mais usados"],
+      ["apt search termo", "procura programas pelo nome ou descrição"],
+      ["apt show programa", "mostra detalhes de um programa"]
+    ],
+    "exemplos": ["sudo apt update", "sudo apt install vlc", "apt search editor de video"],
+    "perigo": "Leia a lista que o apt mostra antes de confirmar com S. Ao remover pacotes do sistema, ele pode remover junto programas importantes.",
+    "tags": ["instalar programa", "atualizar programas", "remover programa", "gerenciador de pacotes", "pacotes", "instalar pacote"]
+  },
+  {
+    "nome": "dpkg",
+    "resumo": "gerencia pacotes .deb direto, sem passar pelos repositórios",
+    "formas": [
+      ["dpkg -l", "lista todos os pacotes instalados"],
+      ["dpkg -l | grep nome", "confere se um pacote específico está instalado"],
+      ["dpkg -L pacote", "lista os arquivos que o pacote instalou"],
+      ["sudo dpkg -i arquivo.deb", "instala um arquivo .deb (não resolve dependências)"]
+    ],
+    "exemplos": ["dpkg -l | grep firefox", "dpkg -L vlc"],
+    "perigo": "Instalar um .deb de origem desconhecida executa código com poderes de administrador no seu sistema. Prefira sudo apt install ./arquivo.deb, que também resolve as dependências.",
+    "tags": ["arquivo deb", "instalar deb", "pacotes instalados", "listar programas instalados", "ver programas instalados"]
+  }
+]

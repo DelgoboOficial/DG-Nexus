@@ -1,0 +1,35 @@
+[
+  {
+    "titulo": "Tornar um arquivo executável (rodar um script)",
+    "resumo": "scripts e programas baixados precisam de permissão para rodar",
+    "comandos": [
+      ["chmod +x script.sh", "dá permissão de executar ao arquivo"],
+      ["./script.sh", "roda o script (o ./ significa 'nesta pasta')"]
+    ],
+    "dica": "É isso que se faz com os arquivos .sh que você baixa: primeiro chmod +x, depois ./nome. Só execute scripts de origem confiável.",
+    "perigo": "",
+    "tags": ["tornar executavel", "rodar script", "executar script", "executar arquivo", "rodar programa", "permissao para executar", "como executar"]
+  },
+  {
+    "titulo": "Entender as permissões de um arquivo (rwx)",
+    "resumo": "veja as permissões com ls -l e aprenda a ler o resultado",
+    "comandos": [
+      ["ls -l arquivo", "mostra as permissões, por exemplo: -rwxr-xr--"]
+    ],
+    "dica": "As letras vêm em 3 blocos: dono, grupo e outros. r = ler, w = escrever, x = executar. Então rwxr-xr-- significa: dono faz tudo, grupo lê e executa, outros só leem. Os números do chmod somam r=4, w=2, x=1 (7 = rwx, 6 = rw-, 5 = r-x, 4 = r--).",
+    "perigo": "",
+    "tags": ["o que significa rwx", "entender permissoes", "ver permissoes", "permissoes de arquivo", "rwx", "ler permissoes", "numeros do chmod"]
+  },
+  {
+    "titulo": "Resolver 'Permissão negada' (Permission denied)",
+    "resumo": "o sistema recusou a ação porque você não tem permissão para ela",
+    "comandos": [
+      ["ls -l arquivo", "confere as permissões e quem é o dono"],
+      ["chmod +x arquivo", "se for um script ou programa que não executa"],
+      ["sudo comando", "se a ação precisa de poderes de administrador"]
+    ],
+    "dica": "Primeiro entenda por que foi negado. Nem sempre a solução é usar sudo, e usar sudo sem entender pode causar problemas.",
+    "perigo": "",
+    "tags": ["permissao negada", "permission denied", "sem permissao", "nao consigo acessar", "acesso negado", "operation not permitted"]
+  }
+]

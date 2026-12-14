@@ -1,0 +1,54 @@
+[
+  {
+    "nome": "chmod",
+    "resumo": "muda as permissões de arquivos e pastas (quem pode ler, escrever e executar)",
+    "formas": [
+      ["chmod +x arquivo", "torna o arquivo executável (para rodar scripts e programas)"],
+      ["chmod -x arquivo", "tira a permissão de executar"],
+      ["chmod 644 arquivo", "dono lê e escreve; todos os outros só leem (arquivos comuns)"],
+      ["chmod 755 arquivo", "dono faz tudo; outros leem e executam (scripts e programas)"],
+      ["chmod 600 arquivo", "só o dono lê e escreve (arquivos privados, como chaves)"],
+      ["chmod -R 755 pasta", "aplica na pasta inteira e em tudo que tem dentro"]
+    ],
+    "exemplos": ["chmod +x instalar.sh", "chmod 600 chave.txt"],
+    "perigo": "Nunca use chmod -R 777: libera tudo para qualquer pessoa e é uma falha de segurança. Cuidado com chmod -R em pastas do sistema (como /etc ou /usr), porque pode quebrar o sistema.",
+    "tags": ["dar permissao", "mudar permissao", "tornar executavel", "permissoes de arquivo", "arquivo executavel", "alterar permissoes"]
+  },
+  {
+    "nome": "chown",
+    "resumo": "muda o dono (usuário e grupo) de arquivos e pastas",
+    "formas": [
+      ["chown usuario arquivo", "troca o dono do arquivo"],
+      ["chown usuario:grupo arquivo", "troca o dono e o grupo"],
+      ["chown -R usuario pasta", "troca o dono da pasta inteira e de tudo dentro"]
+    ],
+    "exemplos": ["sudo chown usuario arquivo.txt", "sudo chown -R usuario:usuario projeto/"],
+    "perigo": "Normalmente precisa de sudo. Trocar o dono errado (principalmente com -R em pastas do sistema) pode impedir o Linux de funcionar direito.",
+    "tags": ["mudar dono", "dono do arquivo", "trocar dono", "mudar proprietario", "trocar proprietario"]
+  },
+  {
+    "nome": "sudo",
+    "resumo": "executa um comando com poderes de administrador",
+    "formas": [
+      ["sudo comando", "roda o comando como administrador"],
+      ["sudo -i", "abre um terminal de administrador (cuidado)"],
+      ["sudo -l", "mostra o que você tem permissão de fazer com sudo"],
+      ["sudo -u usuario comando", "roda o comando como outro usuário"],
+      ["sudo -k", "faz o sudo esquecer sua senha (pede de novo na próxima vez)"]
+    ],
+    "exemplos": ["sudo apt update", "sudo nano /etc/hosts"],
+    "perigo": "Com sudo você tem poder total: um comando errado pode danificar o sistema sem aviso. Só use em comandos que você entende e nunca copie e cole comandos com sudo de lugares em que você não confia.",
+    "tags": ["administrador", "rodar como admin", "executar como root", "permissao de administrador", "super usuario", "usar sudo"]
+  },
+  {
+    "nome": "whoami",
+    "resumo": "mostra com qual usuário você está logado",
+    "formas": [
+      ["whoami", "mostra o nome do seu usuário"],
+      ["id", "mostra seu usuário e todos os grupos a que você pertence"]
+    ],
+    "exemplos": ["whoami", "id"],
+    "perigo": "",
+    "tags": ["qual usuario sou", "quem sou eu", "meu usuario", "grupos do usuario", "ver meu usuario"]
+  }
+]

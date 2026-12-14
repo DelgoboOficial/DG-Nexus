@@ -1,0 +1,58 @@
+[
+  {
+    "titulo": "Instalar um programa",
+    "resumo": "no Linux Mint e Ubuntu, a instalação é feita pelo apt",
+    "comandos": [
+      ["apt search nome", "procura o programa pelo nome ou descrição"],
+      ["sudo apt update", "atualiza a lista de programas disponíveis"],
+      ["sudo apt install nome", "instala o programa"]
+    ],
+    "dica": "Se o apt disser 'Unable to locate package', o nome está errado ou o programa não está nos repositórios. Use apt search para achar o nome certo.",
+    "perigo": "",
+    "tags": ["instalar programa", "instalar um programa", "como instalar", "instalar aplicativo", "instalar pacote", "baixar programa", "instalar software"]
+  },
+  {
+    "titulo": "Atualizar o sistema",
+    "resumo": "mantém seus programas e o Linux com as correções de segurança em dia",
+    "comandos": [
+      ["sudo apt update", "busca a lista de atualizações disponíveis"],
+      ["sudo apt upgrade", "instala as atualizações"]
+    ],
+    "dica": "Atualizar com frequência é uma das melhores formas de manter o sistema seguro.",
+    "perigo": "",
+    "tags": ["atualizar sistema", "atualizar o linux", "atualizar programas", "atualizar tudo", "update", "upgrade"]
+  },
+  {
+    "titulo": "Desinstalar um programa",
+    "resumo": "remove o programa e limpa o que sobrar",
+    "comandos": [
+      ["sudo apt remove nome", "remove o programa e mantém as configurações"],
+      ["sudo apt purge nome", "remove o programa e as configurações"],
+      ["sudo apt autoremove", "remove pacotes que sobraram e não são mais necessários"]
+    ],
+    "dica": "Programas instalados fora do apt (como arquivos .AppImage ou instalados em /opt) precisam ser apagados à mão.",
+    "perigo": "Leia a lista de pacotes que serão removidos antes de confirmar: o apt pode remover junto outras coisas.",
+    "tags": ["desinstalar programa", "remover programa", "apagar programa", "desinstalar", "remover aplicativo", "tirar programa"]
+  },
+  {
+    "titulo": "Instalar um arquivo .deb",
+    "resumo": "programas baixados de sites costumam vir nesse formato",
+    "comandos": [
+      ["sudo apt install ./arquivo.deb", "instala o .deb e resolve as dependências"]
+    ],
+    "dica": "O ./ antes do nome é importante: diz ao apt que é um arquivo desta pasta, não um pacote dos repositórios.",
+    "perigo": "Só instale .deb de fontes em que você confia: a instalação roda com poderes de administrador.",
+    "tags": ["instalar deb", "arquivo deb", "instalar arquivo deb", "instalar pacote baixado", "programa baixado"]
+  },
+  {
+    "titulo": "Ver se um programa está instalado",
+    "resumo": "dois jeitos de conferir",
+    "comandos": [
+      ["dpkg -l | grep nome", "procura o programa na lista de pacotes instalados"],
+      ["which nome", "mostra onde o programa está (não mostra nada se não existir)"]
+    ],
+    "dica": "",
+    "perigo": "",
+    "tags": ["programa instalado", "esta instalado", "tenho instalado", "ver programas instalados", "listar programas instalados"]
+  }
+]

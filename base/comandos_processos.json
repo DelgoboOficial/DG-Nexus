@@ -1,0 +1,41 @@
+[
+  {
+    "nome": "ps",
+    "resumo": "lista os processos (programas) que estão rodando",
+    "formas": [
+      ["ps aux", "lista todos os processos do sistema"],
+      ["ps aux | grep nome", "procura um processo específico pelo nome"],
+      ["ps aux --sort=-%mem | head", "os 10 que mais usam memória"],
+      ["ps aux --sort=-%cpu | head", "os 10 que mais usam processador"]
+    ],
+    "exemplos": ["ps aux | grep firefox"],
+    "perigo": "",
+    "tags": ["ver processos", "programas rodando", "listar processos", "o que esta rodando", "processos em execucao"]
+  },
+  {
+    "nome": "top",
+    "resumo": "painel ao vivo com os programas que mais usam o computador",
+    "formas": [
+      ["top", "abre o painel (aperte q para sair)"],
+      ["M (dentro do top)", "ordena por uso de memória"],
+      ["P (dentro do top)", "ordena por uso de processador"],
+      ["htop", "versão mais amigável (instale com: sudo apt install htop)"]
+    ],
+    "exemplos": ["top", "htop"],
+    "perigo": "",
+    "tags": ["o que esta pesando", "uso de cpu", "uso de memoria", "monitor do sistema", "gerenciador de tarefas", "computador travando", "monitorar sistema"]
+  },
+  {
+    "nome": "kill",
+    "resumo": "encerra um processo (programa) pelo número dele",
+    "formas": [
+      ["kill PID", "pede ao programa para fechar, do jeito educado"],
+      ["kill -9 PID", "força o fechamento (último recurso)"],
+      ["pkill nome", "fecha pelo nome do programa"],
+      ["killall nome", "fecha todos os processos com esse nome"]
+    ],
+    "exemplos": ["ps aux | grep firefox   (descobre o PID)", "kill 1234"],
+    "perigo": "Fechar o processo errado pode travar o sistema ou fazer você perder trabalho não salvo. Use kill -9 só se o comando normal não funcionar, e nunca em processos do sistema que você não conhece.",
+    "tags": ["fechar programa", "programa travado", "matar processo", "encerrar processo", "forcar fechar", "programa nao responde", "travou"]
+  }
+]

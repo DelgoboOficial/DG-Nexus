@@ -1,0 +1,13 @@
+#!/bin/bash
+# DG Nexus - lançador
+# Descobre onde o Nexus está, mesmo quando chamado por um atalho (link simbólico)
+
+FONTE="${BASH_SOURCE[0]}"
+while [ -L "$FONTE" ]; do
+    DIR="$(cd -P "$(dirname "$FONTE")" && pwd)"
+    FONTE="$(readlink "$FONTE")"
+    [[ $FONTE != /* ]] && FONTE="$DIR/$FONTE"
+done
+
+RAIZ="$(cd -P "$(dirname "$FONTE")/.." && pwd)"
+exec python3 "$RAIZ/core/buscar.py" "$@"

@@ -1,0 +1,185 @@
+[
+  {
+    "titulo": "Permissão negada",
+    "padroes": ["permission denied", "permissao negada", "operation not permitted", "operacao nao permitida", "acesso negado"],
+    "explicacao": "O sistema bloqueou a ação porque você não tem permissão para isso nesse arquivo ou pasta.",
+    "solucoes": [
+      ["ls -l caminho", "veja de quem é o arquivo e quais permissões ele tem"],
+      ["chmod +x arquivo", "se era um script ou programa que você queria executar"],
+      ["sudo {comando_completo}", "só se você entende o que o comando faz e confia nele"]    ],
+    "perigo": "Não use sudo só para 'fazer funcionar': entenda primeiro por que foi negado."
+  },
+  {
+    "titulo": "Arquivo ou pasta não encontrado",
+    "padroes": ["no such file or directory", "arquivo ou diretorio inexistente", "nenhum arquivo ou diretorio", "arquivo ou diretorio nao encontrado"],
+    "explicacao": "O caminho que você digitou não existe. Confira o nome e as letras maiúsculas e minúsculas: no Linux, 'Arquivo.txt' e 'arquivo.txt' são coisas diferentes.",
+    "solucoes": [
+      ["pwd", "confira em qual pasta você está"],
+      ["ls", "veja os arquivos que existem nessa pasta"],
+      ["ls -a", "mostra também os arquivos ocultos"],
+      ["find . -name 'nome*'", "procura o arquivo pelo nome a partir da pasta atual"]
+    ],
+    "perigo": ""
+  },
+  {
+    "titulo": "Comando não encontrado",
+    "padroes": ["command not found", "comando nao encontrado"],
+    "explicacao": "O terminal não achou o programa '{comando}'. Ou ele não está instalado, ou o nome foi digitado errado.",
+    "solucoes": [
+      ["nexus o-que {comando}", "confere se o nome está certo e o que o comando faz"],
+      ["apt search {comando}", "procura o programa nos repositórios"],
+      ["sudo apt install {comando}", "instala, se o nome do pacote for o mesmo"]
+    ],
+    "perigo": ""
+  },
+  {
+    "titulo": "Pacote não encontrado",
+    "padroes": ["unable to locate package", "nao foi possivel localizar o pacote", "nao foi possivel encontrar o pacote"],
+    "explicacao": "O apt não achou nenhum pacote com esse nome.",
+    "solucoes": [
+      ["sudo apt update", "atualiza a lista de pacotes (resolve se ela estiver desatualizada)"],
+      ["apt search nome", "procura o nome certo do pacote"]
+    ],
+    "perigo": ""
+  },
+  {
+    "titulo": "O apt está ocupado (bloqueio)",
+    "padroes": ["could not get lock", "unable to acquire the dpkg frontend lock", "dpkg frontend lock", "nao foi possivel obter o bloqueio", "nao foi possivel adquirir o bloqueio"],
+    "explicacao": "Outro programa de instalação (como o Gerenciador de Atualizações) está usando o apt agora. Só um pode usar por vez.",
+    "solucoes": [
+      ["ps aux | grep -E 'apt|dpkg'", "veja se tem uma instalação em andamento"],
+      ["sudo apt update", "tente de novo quando a outra instalação terminar"]
+    ],
+    "perigo": "Não apague os arquivos de bloqueio (/var/lib/dpkg/lock*) à força enquanto uma instalação estiver rodando: isso pode corromper o sistema de pacotes."
+  },
+  {
+    "titulo": "Isso é uma pasta, não um arquivo",
+    "padroes": ["is a directory", "e um diretorio"],
+    "explicacao": "Você tentou tratar uma pasta como se fosse um arquivo.",
+    "solucoes": [
+      ["ls pasta", "veja o que tem dentro da pasta"],
+      ["cp -r pasta destino", "para copiar pastas, use a opção -r (para apagar, rm -r, com muito cuidado)"]
+    ],
+    "perigo": ""
+  },
+  {
+    "titulo": "Isso é um arquivo, não uma pasta",
+    "padroes": ["not a directory", "nao e um diretorio"],
+    "explicacao": "Você tentou entrar ou usar como pasta algo que é um arquivo.",
+    "solucoes": [
+      ["ls -l caminho", "veja se o item é arquivo (começa com -) ou pasta (começa com d)"]
+    ],
+    "perigo": ""
+  },
+  {
+    "titulo": "Já existe um item com esse nome",
+    "padroes": ["file exists", "arquivo ja existe", "already exists", "ja existe"],
+    "explicacao": "Já existe um arquivo ou pasta com esse nome.",
+    "solucoes": [
+      ["ls -l nome", "confira o que já existe com esse nome"],
+      ["mv nome nome_antigo", "renomeie o que existe, se quiser manter"]
+    ],
+    "perigo": ""
+  },
+  {
+    "titulo": "A pasta não está vazia",
+    "padroes": ["directory not empty", "diretorio nao vazio", "diretorio nao esta vazio"],
+    "explicacao": "O rmdir só apaga pastas vazias.",
+    "solucoes": [
+      ["ls -la pasta", "veja o que tem dentro"],
+      ["rm -r pasta", "apaga a pasta e tudo que tem dentro"]
+    ],
+    "perigo": "O rm -r apaga para sempre, sem lixeira. Confira o caminho antes."
+  },
+  {
+    "titulo": "Sem espaço no disco",
+    "padroes": ["no space left on device", "nao ha espaco disponivel no dispositivo", "sem espaco no dispositivo", "nao ha mais espaco"],
+    "explicacao": "O disco está cheio, então o sistema não consegue gravar mais nada.",
+    "solucoes": [
+      ["df -h", "veja qual disco está cheio"],
+      ["du -ah ~ | sort -rh | head -20", "os 20 maiores itens da sua pasta pessoal"],
+      ["nexus como liberar espaço", "mais ideias na base do Nexus"]
+    ],
+    "perigo": ""
+  },
+  {
+    "titulo": "Conexão recusada",
+    "padroes": ["connection refused", "conexao recusada"],
+    "explicacao": "O endereço respondeu, mas nenhum programa estava aceitando conexão naquela porta (ou algo bloqueou).",
+    "solucoes": [
+      ["ss -tuln", "veja quais portas estão abertas no seu PC"],
+      ["ping -c 4 endereco", "teste se o computador do outro lado responde"]
+    ],
+    "perigo": ""
+  },
+  {
+    "titulo": "Não consegui encontrar o endereço (DNS)",
+    "padroes": ["could not resolve host", "temporary failure in name resolution", "name or service not known", "nome ou servico desconhecido", "falha temporaria na resolucao de nome", "nao foi possivel resolver"],
+    "explicacao": "O computador não conseguiu traduzir o nome do site em um endereço. Geralmente é falta de internet ou problema de DNS.",
+    "solucoes": [
+      ["ping -c 4 8.8.8.8", "se funcionar, sua internet está ok e o problema é o DNS"],
+      ["ping -c 4 google.com", "se este falhar e o anterior funcionar, o problema é o DNS"]
+    ],
+    "perigo": ""
+  },
+  {
+    "titulo": "Seu usuário não pode usar sudo",
+    "padroes": ["is not in the sudoers file", "nao esta no arquivo sudoers", "nao esta no sudoers"],
+    "explicacao": "Seu usuário não tem permissão de administrador. Quem administra o computador precisa liberar.",
+    "solucoes": [
+      ["groups", "veja a quais grupos você pertence (para usar sudo, precisa estar no grupo 'sudo')"],
+      ["sudo -l", "mostra o que você pode fazer com sudo"]
+    ],
+    "perigo": "Dar poderes de administrador é uma decisão de segurança. Só faça isso no seu próprio computador."
+  },
+  {
+    "titulo": "Senha incorreta",
+    "padroes": ["incorrect password", "senha incorreta", "sorry try again", "desculpe tente novamente", "authentication failure", "falha de autenticacao"],
+    "explicacao": "A senha digitada estava errada. Quando você digita a senha no terminal, nada aparece na tela: isso é normal.",
+    "solucoes": [
+      ["sudo -k", "esquece a senha guardada e pede de novo na próxima vez"],
+      ["sudo -l", "testa sua senha e mostra o que você pode fazer com sudo"]
+    ],
+    "perigo": ""
+  },
+  {
+    "titulo": "Opção inválida",
+    "padroes": ["invalid option", "unrecognized option", "unknown option", "opcao invalida", "opcao nao reconhecida", "opcao desconhecida"],
+    "explicacao": "O comando '{comando}' não conhece uma das opções (as letras com - ou --) que você usou.",
+    "solucoes": [
+      ["{comando} --help", "lista as opções que o comando aceita"],
+      ["man {comando}", "abre o manual completo (q para sair)"],
+      ["nexus o-que {comando}", "as formas de usar mais comuns"]
+    ],
+    "perigo": ""
+  },
+  {
+    "titulo": "Faltou informar algo no comando",
+    "padroes": ["missing operand", "missing file operand", "operando ausente", "falta operando", "faltando operando", "usage", "for more information", "para mais informacoes"],
+    "explicacao": "O comando '{comando}' precisa de mais informações (por exemplo, qual arquivo ou pasta usar) e você não passou.",
+    "solucoes": [
+      ["{comando} --help", "mostra como o comando deve ser usado"],
+      ["nexus o-que {comando}", "exemplos prontos"]
+    ],
+    "perigo": ""
+  },
+  {
+    "titulo": "Erro de sintaxe",
+    "padroes": ["syntax error", "erro de sintaxe", "unexpected token", "token inesperado"],
+    "explicacao": "O terminal não entendeu como o comando foi escrito. Pode ter faltado fechar aspas ou parênteses, ou há um símbolo no lugar errado.",
+    "solucoes": [
+      ["echo 'texto'", "use aspas simples em volta de textos com símbolos especiais"],
+      ["bash -n script.sh", "confere a sintaxe de um script sem executá-lo"]
+    ],
+    "perigo": ""
+  },
+  {
+    "titulo": "Nenhum arquivo informado",
+    "padroes": ["no input files", "nenhum arquivo de entrada", "sem arquivos de entrada"],
+    "explicacao": "O comando precisa de pelo menos um arquivo para trabalhar e nenhum foi informado. Se foi o 'ld' ou o 'gcc', são ferramentas de programação que normalmente nem precisam ser chamadas à mão.",
+    "solucoes": [
+      ["{comando} --help", "mostra como usar o comando"]
+    ],
+    "perigo": ""
+  }
+]

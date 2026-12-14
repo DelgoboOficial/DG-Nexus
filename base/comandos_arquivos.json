@@ -1,0 +1,130 @@
+[
+  {
+    "nome": "ls",
+    "resumo": "lista os arquivos e pastas do lugar onde você está",
+    "formas": [
+      ["ls", "lista o que tem na pasta atual"],
+      ["ls -l", "lista com detalhes (permissões, dono, tamanho, data)"],
+      ["ls -a", "mostra também os arquivos ocultos (começam com ponto)"],
+      ["ls -la", "detalhes + ocultos, o mais usado"],
+      ["ls -lh", "detalhes com tamanhos fáceis de ler (KB, MB)"],
+      ["ls pasta", "lista o conteúdo de outra pasta"]
+    ],
+    "exemplos": ["ls -la", "ls ~/Documentos"],
+    "perigo": "",
+    "tags": ["listar", "listar arquivos", "ver arquivos", "ver pasta", "o que tem na pasta", "mostrar arquivos", "arquivos ocultos", "ver conteudo da pasta"]
+  },
+  {
+    "nome": "cd",
+    "resumo": "muda de pasta (navega pelo sistema)",
+    "formas": [
+      ["cd pasta", "entra na pasta indicada"],
+      ["cd ..", "volta uma pasta"],
+      ["cd", "vai direto para a sua pasta pessoal"],
+      ["cd ~", "também vai para a sua pasta pessoal"],
+      ["cd -", "volta para a última pasta em que você estava"],
+      ["cd /", "vai para a raiz do sistema"]
+    ],
+    "exemplos": ["cd Documentos", "cd ~/Downloads", "cd .."],
+    "perigo": "",
+    "tags": ["mudar de pasta", "entrar na pasta", "ir para pasta", "voltar pasta", "navegar", "abrir pasta", "trocar de pasta"]
+  },
+  {
+    "nome": "pwd",
+    "resumo": "mostra em qual pasta você está agora",
+    "formas": [
+      ["pwd", "mostra o caminho completo da pasta atual"]
+    ],
+    "exemplos": ["pwd"],
+    "perigo": "",
+    "tags": ["onde estou", "pasta atual", "qual pasta", "caminho atual", "diretorio atual", "em que pasta estou"]
+  },
+  {
+    "nome": "mkdir",
+    "resumo": "cria pastas novas",
+    "formas": [
+      ["mkdir nome", "cria uma pasta"],
+      ["mkdir a b c", "cria várias pastas de uma vez"],
+      ["mkdir -p a/b/c", "cria o caminho inteiro, mesmo que as pastas do meio não existam"]
+    ],
+    "exemplos": ["mkdir projetos", "mkdir -p projetos/site/imagens"],
+    "perigo": "",
+    "tags": ["criar pasta", "nova pasta", "criar diretorio", "fazer pasta", "criar varias pastas"]
+  },
+  {
+    "nome": "cp",
+    "resumo": "copia arquivos e pastas",
+    "formas": [
+      ["cp origem destino", "copia um arquivo"],
+      ["cp -r pasta destino", "copia uma pasta inteira (com tudo dentro)"],
+      ["cp -i origem destino", "pergunta antes de sobrescrever"],
+      ["cp -v origem destino", "mostra o que foi copiado"]
+    ],
+    "exemplos": ["cp foto.jpg backup/", "cp -r Documentos Documentos_backup"],
+    "perigo": "Se o destino já existir, o cp sobrescreve sem avisar. Use cp -i para ele perguntar antes.",
+    "tags": ["copiar arquivo", "copiar pasta", "duplicar arquivo", "fazer copia", "copiar"]
+  },
+  {
+    "nome": "mv",
+    "resumo": "move arquivos e pastas, e também serve para renomear",
+    "formas": [
+      ["mv origem destino", "move para outro lugar"],
+      ["mv nome_antigo nome_novo", "renomeia o arquivo ou pasta"],
+      ["mv -i origem destino", "pergunta antes de sobrescrever"]
+    ],
+    "exemplos": ["mv relatorio.txt Documentos/", "mv antigo.txt novo.txt"],
+    "perigo": "Se já existir um arquivo com o mesmo nome no destino, o mv substitui sem avisar. Use mv -i para ele perguntar antes.",
+    "tags": ["mover arquivo", "renomear arquivo", "renomear pasta", "mudar nome", "mudar de lugar", "mover pasta", "renomear"]
+  },
+  {
+    "nome": "rm",
+    "resumo": "apaga arquivos e pastas",
+    "formas": [
+      ["rm arquivo", "apaga um arquivo"],
+      ["rm -i arquivo", "pergunta antes de apagar cada um"],
+      ["rm -r pasta", "apaga uma pasta e tudo que tem dentro"],
+      ["rm -rf pasta", "apaga a pasta à força, sem fazer nenhuma pergunta"]
+    ],
+    "exemplos": ["rm teste.txt", "rm -ri pasta_antiga"],
+    "perigo": "O rm apaga PARA SEMPRE: não vai pra lixeira e não tem como desfazer. Confira o caminho duas vezes, porque um espaço no lugar errado pode apagar muito mais do que você queria. Nunca use rm -rf com sudo sem ter certeza absoluta.",
+    "tags": ["apagar arquivo", "deletar arquivo", "remover arquivo", "apagar pasta", "excluir arquivo", "deletar pasta", "remover pasta", "excluir pasta", "apagar"]
+  },
+  {
+    "nome": "touch",
+    "resumo": "cria um arquivo vazio (ou atualiza a data de um arquivo existente)",
+    "formas": [
+      ["touch arquivo.txt", "cria o arquivo vazio"],
+      ["touch a.txt b.txt", "cria vários de uma vez"]
+    ],
+    "exemplos": ["touch notas.txt", "touch index.html style.css"],
+    "perigo": "",
+    "tags": ["criar arquivo", "novo arquivo", "arquivo vazio", "fazer arquivo"]
+  },
+  {
+    "nome": "cat",
+    "resumo": "mostra o conteúdo de um arquivo de texto no terminal",
+    "formas": [
+      ["cat arquivo", "mostra o arquivo inteiro"],
+      ["cat -n arquivo", "mostra com o número de cada linha"],
+      ["cat a b", "mostra um arquivo seguido do outro"],
+      ["cat a b > novo", "junta os dois arquivos em um novo"]
+    ],
+    "exemplos": ["cat notas.txt", "cat -n script.sh"],
+    "perigo": "O símbolo > sobrescreve o arquivo de destino sem avisar. Para adicionar no final em vez de substituir, use >>.",
+    "tags": ["ver conteudo de arquivo", "ler arquivo", "mostrar arquivo", "abrir arquivo texto", "ver texto", "ver o que tem no arquivo"]
+  },
+  {
+    "nome": "find",
+    "resumo": "procura arquivos e pastas pelo nome, tamanho ou data",
+    "formas": [
+      ["find . -name 'arquivo.txt'", "procura pelo nome, a partir da pasta atual"],
+      ["find ~ -name '*.pdf'", "acha todos os PDFs da sua pasta pessoal"],
+      ["find . -type d -name 'fotos'", "procura só pastas"],
+      ["find . -size +100M", "acha arquivos maiores que 100 MB"],
+      ["find . -mtime -7", "acha arquivos modificados nos últimos 7 dias"]
+    ],
+    "exemplos": ["find ~ -name '*.jpg'", "find . -size +500M"],
+    "perigo": "Usar find com -delete ou -exec rm apaga tudo que ele encontrar, sem perguntar. Rode primeiro sem o -delete para conferir a lista.",
+    "tags": ["procurar arquivo", "achar arquivo", "buscar arquivo", "encontrar arquivo", "onde esta o arquivo", "localizar arquivo", "procurar pasta", "achar pasta"]
+  }
+]

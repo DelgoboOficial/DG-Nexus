@@ -1,0 +1,31 @@
+#!/bin/bash
+# DG Nexus - nx: roda um comando e, se der erro, explica o que aconteceu
+
+FONTE="${BASH_SOURCE[0]}"
+while [ -L "$FONTE" ]; do
+    DIR="$(cd -P "$(dirname "$FONTE")" && pwd)"
+    FONTE="$(readlink "$FONTE")"
+    [[ $FONTE != /* ]] && FONTE="$DIR/$FONTE"
+done
+RAIZ="$(cd -P "$(dirname "$FONTE")/.." && pwd)"
+
+if [ $# -eq 0 ]; then
+    echo "Uso: nx <comando>"
+    echo "Exemplo: nx cat arquivo-que-nao-existe.txt"
+    exit 1
+fi
+
+TMP="$(mktemp)"
+trap 'rm -f "$TMP"' EXIT
+
+# roda o comando normalmente (o erro continua aparecendo na tela) e guarda uma cópia
+"$@" 2> >(tee "$TMP" >&2)
+CODIGO=$?
+wait $! 2>/dev/null
+sleep 0.1
+
+if [ "$CODIGO" -ne 0 ]; then
+    python3 "$RAIZ/core/buscar.py" --erro "$CODIGO" "$TMP" "$@"
+fi
+
+exit "$CODIGO"

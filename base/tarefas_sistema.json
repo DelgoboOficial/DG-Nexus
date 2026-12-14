@@ -1,0 +1,61 @@
+[
+  {
+    "titulo": "Ver quanta memória RAM está sendo usada",
+    "resumo": "mostra a memória total, a usada e a que ainda está livre",
+    "comandos": [
+      ["free -h", "resumo da memória com tamanhos fáceis de ler"]
+    ],
+    "dica": "A coluna 'disponível' é a que importa: é o quanto os programas ainda podem usar.",
+    "perigo": "",
+    "tags": ["memoria ram", "uso de memoria", "quanta memoria", "ram livre", "memoria usada", "quanto de ram tenho"]
+  },
+  {
+    "titulo": "Descobrir o que está deixando o PC lento",
+    "resumo": "três conferências rápidas para achar o culpado",
+    "comandos": [
+      ["top", "painel ao vivo (M ordena por memória, P por processador, q sai)"],
+      ["ps aux --sort=-%cpu | head", "os 10 processos que mais usam o processador"],
+      ["df -h", "confere se o disco não está cheio"]
+    ],
+    "dica": "Disco cheio, pouca memória livre ou um programa usando muito processador são as causas mais comuns.",
+    "perigo": "",
+    "tags": ["pc lento", "pc esta lento", "computador lento", "sistema lento", "travando", "o que esta pesando", "deixando lento", "uso de cpu"]
+  },
+  {
+    "titulo": "Fechar um programa travado",
+    "resumo": "do jeito mais suave ao mais forte: tente nessa ordem",
+    "comandos": [
+      ["ps aux | grep nome", "descobre o PID (o número) do programa"],
+      ["kill PID", "pede para o programa fechar"],
+      ["kill -9 PID", "força o fechamento se o anterior não funcionar"],
+      ["xkill", "o mouse vira uma caveira: clique na janela travada para fechá-la"]
+    ],
+    "dica": "Quando o programa fecha à força, tudo que não foi salvo se perde.",
+    "perigo": "Use kill -9 só se o kill normal não funcionar. Confira o PID antes: fechar o processo errado pode afetar o sistema.",
+    "tags": ["fechar programa travado", "programa travado", "programa congelou", "janela travada", "forcar fechamento", "matar programa", "app nao responde"]
+  },
+  {
+    "titulo": "Ver as informações do sistema (versão do Linux)",
+    "resumo": "descobre qual Linux e qual versão você está usando",
+    "comandos": [
+      ["cat /etc/os-release", "nome e versão da distribuição"],
+      ["uname -r", "versão do kernel"],
+      ["uname -a", "resumo completo do sistema"],
+      ["hostnamectl", "nome do PC, sistema e kernel de uma vez"]
+    ],
+    "dica": "",
+    "perigo": "",
+    "tags": ["versao do linux", "qual linux", "versao do sistema", "informacoes do sistema", "qual distro", "versao do kernel", "sobre o sistema"]
+  },
+  {
+    "titulo": "Procurar um texto dentro de arquivos",
+    "resumo": "acha em quais arquivos e linhas uma palavra aparece",
+    "comandos": [
+      ["grep -rn 'texto' pasta", "procura em todos os arquivos da pasta e mostra arquivo e linha"],
+      ["grep -rni 'texto' pasta", "a mesma busca, ignorando maiúsculas e minúsculas"]
+    ],
+    "dica": "Para achar um arquivo pelo NOME (e não pelo conteúdo), use o find.",
+    "perigo": "",
+    "tags": ["procurar texto", "buscar texto em arquivos", "achar palavra em arquivos", "procurar dentro de arquivos", "achar texto", "procurar palavra em arquivos"]
+  }
+]

@@ -1,0 +1,55 @@
+[
+  {
+    "nome": "grep",
+    "resumo": "procura um texto dentro de arquivos ou no resultado de outros comandos",
+    "formas": [
+      ["grep 'texto' arquivo", "mostra as linhas do arquivo que contêm o texto"],
+      ["grep -i 'texto' arquivo", "ignora maiúsculas e minúsculas"],
+      ["grep -n 'texto' arquivo", "mostra também o número da linha"],
+      ["grep -r 'texto' pasta", "procura dentro de todos os arquivos da pasta"],
+      ["grep -v 'texto' arquivo", "mostra as linhas que NÃO contêm o texto"],
+      ["comando | grep 'texto'", "filtra a saída de outro comando"]
+    ],
+    "exemplos": ["grep -rn 'senha' ~/projetos", "ls | grep 'foto'"],
+    "perigo": "",
+    "tags": ["procurar texto", "buscar texto", "procurar palavra", "achar texto em arquivo", "filtrar", "procurar dentro do arquivo", "buscar palavra"]
+  },
+  {
+    "nome": "nano",
+    "resumo": "editor de texto simples que funciona dentro do terminal",
+    "formas": [
+      ["nano arquivo", "abre (ou cria) o arquivo para editar"],
+      ["Ctrl+O", "salva o arquivo (confirme com Enter)"],
+      ["Ctrl+X", "sai do nano (pergunta se quer salvar)"],
+      ["Ctrl+W", "procura um texto"],
+      ["Ctrl+K", "recorta a linha atual"],
+      ["Ctrl+U", "cola a linha recortada"]
+    ],
+    "exemplos": ["nano notas.txt", "sudo nano /etc/hosts"],
+    "perigo": "Ao editar arquivos do sistema com sudo (como os de /etc), um erro pode impedir o Linux de iniciar direito. Faça uma cópia antes: sudo cp arquivo arquivo.bak.",
+    "tags": ["editar arquivo", "editar texto", "editor de texto", "abrir arquivo para editar", "escrever arquivo", "como sair do nano", "salvar no nano"]
+  },
+  {
+    "nome": "head",
+    "resumo": "mostra o começo de um arquivo",
+    "formas": [
+      ["head arquivo", "mostra as 10 primeiras linhas"],
+      ["head -n 20 arquivo", "mostra as 20 primeiras linhas"]
+    ],
+    "exemplos": ["head -n 5 notas.txt"],
+    "perigo": "",
+    "tags": ["ver inicio do arquivo", "primeiras linhas", "comeco do arquivo", "ver o comeco"]
+  },
+  {
+    "nome": "tail",
+    "resumo": "mostra o final de um arquivo (e acompanha em tempo real)",
+    "formas": [
+      ["tail arquivo", "mostra as 10 últimas linhas"],
+      ["tail -n 20 arquivo", "mostra as 20 últimas linhas"],
+      ["tail -f arquivo", "acompanha o arquivo ao vivo (Ctrl+C para sair)"]
+    ],
+    "exemplos": ["tail -n 20 notas.txt", "sudo tail -f /var/log/syslog"],
+    "perigo": "",
+    "tags": ["ver fim do arquivo", "ultimas linhas", "acompanhar log", "ver log ao vivo", "fim do arquivo", "ver o final"]
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "titulo": "Ver o espaço livre no disco",
+    "resumo": "mostra quanto espaço já foi usado e quanto ainda tem livre",
+    "comandos": [
+      ["df -h", "espaço usado e livre de cada disco/partição"],
+      ["df -h /", "só o disco principal do sistema"]
+    ],
+    "dica": "A coluna 'Disp' é o espaço livre e 'Uso%' mostra o quanto já está ocupado.",
+    "perigo": "",
+    "tags": ["espaco em disco", "espaco livre", "disco cheio", "quanto espaco tenho", "armazenamento", "espaco disponivel", "capacidade do disco", "ver disco"]
+  },
+  {
+    "titulo": "Ver o tamanho de uma pasta",
+    "resumo": "descobre quanto espaço uma pasta ocupa",
+    "comandos": [
+      ["du -sh pasta", "tamanho total da pasta"],
+      ["du -h --max-depth=1 pasta | sort -h", "tamanho de cada subpasta, da menor para a maior"]
+    ],
+    "dica": "Use du -sh * dentro de uma pasta para ver o tamanho de tudo que tem nela.",
+    "perigo": "",
+    "tags": ["tamanho da pasta", "quanto ocupa", "pasta pesada", "tamanho de pasta", "espaco da pasta", "quanto pesa", "tamanho do arquivo"]
+  },
+  {
+    "titulo": "Achar os arquivos que mais ocupam espaço",
+    "resumo": "descobre o que está enchendo o seu disco",
+    "comandos": [
+      ["find ~ -type f -size +500M 2>/dev/null", "arquivos maiores que 500 MB na sua pasta pessoal"],
+      ["du -ah ~ | sort -rh | head -20", "os 20 maiores itens da sua pasta pessoal (pode demorar)"]
+    ],
+    "dica": "Confira o que são esses arquivos antes de apagar qualquer coisa.",
+    "perigo": "",
+    "tags": ["arquivos grandes", "arquivo pesado", "o que esta ocupando espaco", "maiores arquivos", "limpar espaco", "liberar espaco", "disco cheio o que apagar"]
+  }
+]
